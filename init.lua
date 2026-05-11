@@ -6,6 +6,14 @@
 -- Load packer (plugin manager) early so any `packadd` calls work.
 vim.cmd([[packadd packer.nvim]])
 
+-- Ensure Neovim's data/site directory is on `runtimepath` so treesitter
+-- parser install locations are discoverable by runtime checks and
+-- `:checkhealth`. This fixes the "is not in runtimepath" warning.
+local data_site = vim.fn.stdpath('data') .. '/site'
+if not string.find(vim.o.runtimepath, data_site, 1, true) then
+  vim.opt.rtp:append(data_site)
+end
+
 -- Set leader key before any mappings are created. Using space as leader.
 vim.g.mapleader = " "
 
@@ -170,10 +178,20 @@ cmp.setup({
 })
 
 -- Treesitter languages and highlighting. Add languages you commonly edit.
-require("nvim-treesitter.configs").setup {
-  ensure_installed = { "python", "c", "cpp" },
-  highlight = { enable = true },
-}
+do
+  local ok, configs = pcall(require, "nvim-treesitter.configs")
+  if not ok then
+    ok, configs = pcall(require, "nvim-treesitter.config")
+  end
+  if ok and configs and type(configs.setup) == "function" then
+    configs.setup {
+      ensure_installed = { "python", "c", "cpp" },
+      highlight = { enable = true },
+    }
+  else
+    vim.notify("nvim-treesitter not available; skipping treesitter setup", vim.log.levels.WARN)
+  end
+end
 
 -- mini.move: small mover mappings for visual/normal motions.
 require("mini.move").setup({

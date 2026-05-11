@@ -140,19 +140,15 @@ nvim --version
 java -version
 ```
 
-7) One-line bootstrap script
+7) Bootstrap script (removed)
 
-A convenience one-line bootstrap script is provided at the repository root
-named `setup_nvim.sh`. Usage (replace `REPO` or set environment variable):
-
-```bash
-chmod +x setup_nvim.sh
-REPO=https://github.com/<user>/<repo>.git ./setup_nvim.sh
-```
-
-The script will install system packages, ensure Python provider, install
-`packer.nvim`, clone (or update) your config to `~/.config/nvim`, and run
-`PackerSync`, `MasonInstall` for common servers, and `TSUpdate`.
+This repository previously included a convenience bootstrap script named
+`setup_nvim.sh`. The script has been removed to avoid automated system-level
+changes. Use the manual steps above (system package installation, installing
+`packer.nvim`, cloning the repo, then running `:PackerSync` and `:Mason`) to
+set up a fresh machine. If you prefer a scripted approach, inspect the
+instructions in this README and adapt them to your environment before running
+any automated script.
 
 Notes / troubleshooting
 - If `:PackerSync` or `:Mason` fail, open Neovim and run them interactively to
